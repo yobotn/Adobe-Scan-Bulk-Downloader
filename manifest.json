@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Adobe Scan Bulk Downloader",
+  "version": "2.0.0",
+  "description": "Download all your Adobe Scan files from Adobe Document Cloud in bulk.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://acrobat.adobe.com/*",
+    "https://cloud.acrobat.com/*",
+    "https://*.adobe.io/*",
+    "https://cc-api-storage.adobe.io/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://acrobat.adobe.com/*",
+        "https://cloud.acrobat.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://acrobat.adobe.com/*",
+        "https://cloud.acrobat.com/*"
+      ],
+      "resources": ["page-script.js"],
+      "use_dynamic_url": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+

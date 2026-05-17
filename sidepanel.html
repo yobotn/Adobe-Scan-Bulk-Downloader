@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adobe Scan Downloader</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-row">
+    <div class="logo-icon">📥</div>
+    <div class="title">Scan Downloader</div>
+  </div>
+  <div class="subtitle">Adobe Document Cloud bulk export</div>
+</div>
+
+<div class="body">
+
+  <div class="status-badge" id="statusBadge">
+    <div class="dot" id="statusDot"></div>
+    <span id="statusText">Checking page…</span>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-label">Found</div>
+      <div class="info-value" id="foundCount">—</div>
+    </div>
+    <div class="info-card">
+      <div class="info-label">Downloaded</div>
+      <div class="info-value accent" id="doneCount">0</div>
+    </div>
+  </div>
+
+  <div class="warning-box" id="warningBox" style="display:none">
+    <strong>Session not ready.</strong><br>
+    Open <a href="https://acrobat.adobe.com" target="_blank">acrobat.adobe.com</a> in the active tab,
+    then reload that tab and reopen this side panel.
+  </div>
+
+  <div class="setting-row">
+    <div>
+      <div class="setting-label">Delay between downloads</div>
+      <div class="setting-sub">Applies after each completed file</div>
+    </div>
+    <div class="setting-control">
+      <input type="number" id="delayInput" value="1500" min="0" max="10000" step="250"/>
+      <span class="setting-unit">ms</span>
+    </div>
+  </div>
+
+  <div class="progress-section" id="progressSection">
+    <div class="progress-label">
+      <span id="progressLabel">Downloading…</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="log-section" id="logSection"></div>
+
+  <div id="mainActions">
+    <button class="btn btn-primary" id="scanBtn" disabled>Scan for Files</button>
+  </div>
+
+  <div id="downloadActions" style="display:none; margin-top:8px;">
+    <div class="btn-row">
+      <button class="btn btn-primary" id="downloadBtn">Download All</button>
+      <button class="btn btn-stop" id="stopBtn" style="display:none">Stop</button>
+      <button class="btn btn-secondary" id="rescanBtn">Rescan</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Files saved to your default Chrome downloads folder
+</div>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
